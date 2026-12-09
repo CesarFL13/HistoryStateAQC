@@ -39,18 +39,17 @@ anywhere (`from history_state import HistoryStateEvolution`), and changes in
 `build/`, `graphs/`, `generated/` and `images/` share the same tree:
 
 ```
-<folder>/history_state/<study>/<file>
+<folder>/<study>/<file>
 ```
 
 - **study**: what is being measured (see the table below). A study keeps the
-  same path in every folder, e.g. `build/history_state/step_search/hs_GHZ.py`
-  writes `generated/history_state/step_search/hs_GHZ_N=2_L=4.npz`, which
-  `graphs/history_state/step_search/step_search.py` plots into
-  `images/history_state/step_search/`.
+  same path in every folder, e.g. `build/step_search/hs_GHZ.py` writes
+  `generated/step_search/hs_GHZ_N=2_L=4.npz`, which
+  `graphs/step_search/step_search.py` plots into `images/step_search/`.
 - **variant**: the model variant goes first in the file name (`hs3l_vs_L.py`,
   `hs3l_GHZ_N=2_L=4.npz`), and parts already given by the folders are dropped.
 - Scripts build every path from the repo root
-  (`repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))`),
+  (`repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))`),
   so they can be run from any working directory.
 
 ### Studies
@@ -80,10 +79,10 @@ pairs).
 ## Running
 
 ```bash
-python build/history_state/T_search_for_error/hs_GHZ.py
-python build/history_state/step_search/hs_GHZ.py 2      # index of L in Llist
-python graphs/history_state/T_search_for_error/T_search_for_error.py
-python graphs/history_state/overlap_scaling/hs_vs_L.py
+python build/T_search_for_error/hs_GHZ.py
+python build/step_search/hs_GHZ.py 2      # index of L in Llist
+python graphs/T_search_for_error/T_search_for_error.py
+python graphs/overlap_scaling/hs_vs_L.py
 ```
 
 Parameters (number of qubits, circuit lengths, time step, target error, ...)
@@ -94,8 +93,7 @@ results of `build/` (same variant, circuit and parameters).
 
 ## Conventions
 
-- New scripts go in `<folder>/history_state/<study>/`, named with the variant
-  first; new results and figures go to the same study in `generated/` and
-  `images/`.
+- New scripts go in `<folder>/<study>/`, named with the variant first; new
+  results and figures go to the same study in `generated/` and `images/`.
 - Paths are always built from `repo`, never hardcoded.
 - Each script starts with a docstring like the existing ones.
