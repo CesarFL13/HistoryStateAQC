@@ -2,6 +2,7 @@
 /venv
 /.vscode
 *.code-workspace
+CLAUDE.md
 __pycache__/
 *.egg-info/
 
